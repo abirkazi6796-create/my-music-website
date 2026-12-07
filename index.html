@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SONORA – Stream Music</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Loading screen -->
+  <div id="loader" aria-label="Loading">
+    <div class="viz active" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+    <p>SONORA</p>
+  </div>
+
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Navigation -->
+  <header class="nav glass">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav"><i class="fa-solid fa-bars"></i></button>
+    <a href="#home" class="logo" data-nav-link><i class="fa-solid fa-wave-square"></i> SONORA</a>
+    <nav id="mainNav" aria-label="Main navigation">
+      <a href="#home" data-nav="home">Home</a>
+      <a href="#discover" data-nav="discover">Discover</a>
+      <a href="#albums" data-nav="albums">Albums</a>
+      <a href="#artists" data-nav="artists">Artists</a>
+      <a href="#playlists" data-nav="playlists">Playlists</a>
+    </nav>
+    <label class="search">
+      <span class="sr-only">Search songs, artists and albums</span>
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="searchInput" type="search" placeholder="Search songs, artists, albums" autocomplete="off">
+    </label>
+    <a class="icon-btn profile" href="#admin" aria-label="Admin panel"><i class="fa-solid fa-user"></i></a>
+  </header>
+
+  <main id="main">
+    <!-- HOME -->
+    <div class="view" id="view-home">
+      <div id="adTop"></div>
+      <section class="hero" id="hero" aria-labelledby="heroTitle">
+        <div class="hero-text">
+          <p class="badge">Featured album</p>
+          <h1 id="heroTitle"></h1>
+          <p class="hero-artist" id="heroArtist"></p>
+          <p class="hero-desc" id="heroDesc"></p>
+          <div class="hero-btns">
+            <button class="btn primary" id="heroPlay"><i class="fa-solid fa-play"></i> Play now</button>
+            <a class="btn ghost" href="#discover">Explore music</a>
+          </div>
+          <div class="viz" id="heroViz" aria-hidden="true"></div>
+        </div>
+        <img id="heroCover" class="hero-cover" alt="Featured album cover">
+      </section>
+
+      <section aria-labelledby="h-trending">
+        <h2 id="h-trending">Trending songs</h2>
+        <div class="grid" id="trendingGrid"></div>
+      </section>
+      <div id="adMid"></div>
+      <section aria-labelledby="h-artists">
+        <h2 id="h-artists">Popular artists</h2>
+        <div class="grid artists" id="artistsGrid"></div>
+      </section>
+      <section aria-labelledby="h-albums">
+        <h2 id="h-albums">Featured albums</h2>
+        <div class="grid" id="albumsGrid"></div>
+      </section>
+      <section aria-labelledby="h-recent">
+        <h2 id="h-recent">Recently played</h2>
+        <div class="rows" id="recentList"></div>
+      </section>
+      <div id="adBottom"></div>
+    </div>
+
+    <!-- DISCOVER -->
+    <div class="view" id="view-discover" hidden>
+      <h2>Discover</h2>
+      <div class="chips" id="chips" role="group" aria-label="Filter by category"></div>
+      <div class="grid" id="discoverGrid"></div>
+    </div>
+
+    <!-- ALBUMS -->
+    <div class="view" id="view-albums" hidden>
+      <h2>Albums</h2>
+      <div class="grid" id="albumsAll"></div>
+    </div>
+
+    <!-- ARTISTS -->
+    <div class="view" id="view-artists" hidden>
+      <h2>Artists</h2>
+      <div class="grid artists" id="artistsAll"></div>
+    </div>
+
+    <!-- PLAYLISTS + FAVORITES -->
+    <div class="view" id="view-playlists" hidden>
+      <div id="playlistListWrap">
+        <div class="head-row">
+          <h2>Your playlists</h2>
+          <button class="btn primary" data-act="new-pl"><i class="fa-solid fa-plus"></i> New playlist</button>
+        </div>
+        <div class="grid" id="playlistGrid"></div>
+      </div>
+      <div id="playlistDetail" hidden></div>
+
+      <div class="head-row fav-head">
+        <h2>Favorite songs</h2>
+        <button class="btn ghost" data-act="fav-play"><i class="fa-solid fa-play"></i> Play favorites</button>
+      </div>
+      <div class="rows" id="favList"></div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div class="view" id="view-admin" hidden>
+      <div id="adminLogin">
+        <h2>Admin login</h2>
+        <form id="loginForm" class="inline-form">
+          <input id="adminPass" type="password" placeholder="Admin password" aria-label="Admin password" required autocomplete="current-password">
+          <button class="btn primary">Log in</button>
+        </form>
+      </div>
+      <div id="adminPanel" hidden>
+        <div class="head-row"><h2>Admin panel</h2><button class="btn ghost" id="logoutBtn">Log out</button></div>
+        <p class="notice"><i class="fa-solid fa-circle-info"></i> Songs and ads added here are saved in this browser. Only upload music you have the right to share.</p>
+
+        <section class="admin-card">
+          <h3>Add a new song</h3>
+          <form id="songForm" class="form-grid">
+            <label>Song title<input name="title" required maxlength="80"></label>
+            <label>Artist<input name="artist" required maxlength="60"></label>
+            <label>Album<input name="album" maxlength="60" placeholder="Single"></label>
+            <label>Category
+              <select name="genre">
+                <option>Pop</option><option>Rock</option><option>Hip-Hop</option>
+                <option>Electronic</option><option>Classical</option><option>Bangla Music</option>
+              </select>
+            </label>
+            <label>Year<input name="year" type="number" min="1900" max="2100"></label>
+            <label>Audio file (MP3)<input name="audio" type="file" accept="audio/*" required></label>
+            <label>Cover image (optional)<input name="cover" type="file" accept="image/*"></label>
+            <button class="btn primary" id="songSubmit">Upload song</button>
+          </form>
+        </section>
+
+        <section class="admin-card"><h3>Your uploaded songs</h3><div class="rows" id="adminSongs"></div></section>
+
+        <section class="admin-card">
+          <h3>Add an ad</h3>
+          <form id="adForm" class="form-grid">
+            <label>Ad title<input name="title" required maxlength="60"></label>
+            <label>Link (https://...)<input name="link" type="url" placeholder="https://example.com"></label>
+            <label>Position
+              <select name="pos">
+                <option value="top">Top of home page</option>
+                <option value="mid">Middle of home page</option>
+                <option value="bottom">Bottom of home page</option>
+              </select>
+            </label>
+            <label>Banner image (optional)<input name="image" type="file" accept="image/*"></label>
+            <button class="btn primary">Add ad</button>
+          </form>
+        </section>
+
+        <section class="admin-card"><h3>Your ads</h3><div class="rows" id="adminAds"></div></section>
+      </div>
+    </div>
+
+    <!-- SEARCH RESULTS -->
+    <div class="view" id="view-search" hidden>
+      <h2>Search results</h2>
+      <div id="searchResults"></div>
+    </div>
+  </main>
+
+  <!-- Music player -->
+  <footer class="player glass" aria-label="Music player">
+    <div class="p-song">
+      <img id="pCover" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1' height='1'/%3E" alt="Current album cover">
+      <div class="p-meta"><strong id="pTitle">Nothing playing</strong><span id="pArtist">Pick a song to start</span></div>
+      <button id="pLike" class="icon-btn" aria-label="Like current song"><i class="fa-regular fa-heart"></i></button>
+      <button id="pDownload" class="icon-btn" aria-label="Download current song"><i class="fa-solid fa-download"></i></button>
+    </div>
+    <div class="p-center">
+      <div class="ctrls">
+        <button id="shuffleBtn" aria-label="Shuffle off" aria-pressed="false"><i class="fa-solid fa-shuffle"></i></button>
+        <button id="prevBtn" aria-label="Previous song"><i class="fa-solid fa-backward-step"></i></button>
+        <button id="playBtn" class="big" aria-label="Play"><i class="fa-solid fa-play"></i></button>
+        <button id="nextBtn" aria-label="Next song"><i class="fa-solid fa-forward-step"></i></button>
+        <button id="repeatBtn" aria-label="Repeat off" aria-pressed="false"><i class="fa-solid fa-repeat"></i><sup id="repeatOne" hidden>1</sup></button>
+      </div>
+      <div class="seekrow">
+        <span id="curTime">0:00</span>
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Seek position">
+        <span id="durTime">0:00</span>
+      </div>
+    </div>
+    <div class="p-vol">
+      <button id="muteBtn" aria-label="Mute"><i class="fa-solid fa-volume-high"></i></button>
+      <input id="vol" type="range" min="0" max="100" value="70" aria-label="Volume">
+    </div>
+  </footer>
+
+  <!-- Modal (used for creating playlists and adding songs) -->
+  <dialog id="modal" aria-labelledby="modalTitle">
+    <div class="modal-in">
+      <div class="modal-head"><h3 id="modalTitle"></h3><button id="modalClose" class="icon-btn" aria-label="Close dialog"><i class="fa-solid fa-xmark"></i></button></div>
+      <div id="modalBody"></div>
+    </div>
+  </dialog>
+
+  <div id="toasts" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
